@@ -30,10 +30,10 @@ Most attacks and abilities are magic, learned from the covens in [Covens.md](Cov
 
 ## Combat
 
-Combat is turn-based and built around areas of effect (AOEs).
+Combat is turn-based and built around areas of effect (AOEs). Actions take different amounts of time, measured in ticks, so quick actions let you act more often than slow ones.
 
 - **Telegraphs:** most enemies show where an attack will land, giving you a chance to move away.
-- **Edge dodging:** ending up one cell outside an attack generates energy, as your wards absorb part of it.
+- **Edge dodging:** ending up one cell outside an attack generates energy, as your wards absorb part of it. Every coven can do this, and Ward gains extra benefits from it.
 - **Mana shield:** absorbs damage before health does and regenerates outside combat. Health is expensive to restore.
 - **Energy:** powers active abilities. Each coven has its own way to generate it.
 

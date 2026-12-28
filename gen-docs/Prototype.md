@@ -12,6 +12,7 @@ The prototype should answer:
 2. Does edge dodging create real choices, or is it automatic?
 3. Do Flame and Ward play differently?
 4. Do telegraphs still matter once Raven's mobility is added?
+5. Do different action speeds add interesting choices?
 
 ## Scope
 
@@ -25,7 +26,7 @@ The prototype should answer:
 
 - One hand-made arena that fits on a single screen
 - Walls that block movement
-- Clear highlighting for telegraphed cells
+- Clear highlighting for telegraphed cells, with tick countdowns
 
 ### Player
 
@@ -35,7 +36,7 @@ The prototype should answer:
 
 ### Enemies
 
-The proposed set covers three different dodging problems:
+Three enemies, each posing a different dodging problem:
 
 | Enemy | Telegraph | What it tests |
 |-------|-----------|---------------|
@@ -48,36 +49,47 @@ The proposed set covers three different dodging problems:
 Spells are TBD. Each coven needs only enough to show its style:
 
 - **Flame:** a single-target attack and an AOE. Gains energy from direct damage.
-- **Ward:** a shield ability and a ground zone. Gains energy from absorbing AOE edges.
+- **Ward:** a shield ability and a ground zone. Gains extra benefits from edge dodging.
 - **Raven (second phase):** a teleport and one form. Gains energy from changing form to escape an AOE.
+
+## Turn Order
+
+Combat uses a coarse tick system, based on Moonring's but with small numbers.
+
+- Every action costs ticks: **quick = 1, normal = 2, heavy = 3**.
+- When the player acts, the world runs tick by tick until the player can act again.
+- Enemies use the same system, so a fast enemy may act several times during one slow player action, and the reverse.
+- Every telegraph shows how many ticks remain until it lands.
+- Before the player commits to an action, the game marks every telegraphed attack that will land before they can act again.
+- An action takes effect on its last tick. If a move finishes on the same tick an attack lands, the move happens first and the player escapes.
+
+Starting costs, to be tuned:
+
+| Action | Ticks |
+|--------|-------|
+| Move one cell | 1 |
+| Wait | 1 |
+| Basic attack | 2 |
+| Spells | 1 to 3, set per spell |
+
+Setting every cost to 1 gives something close to flat turns, for comparison.
 
 ## Proposed Rules
 
 Suggested by Claude as a starting point for testing:
 
-**Turn order**
-
-1. The player takes one action.
-2. Attacks telegraphed on the previous turn land.
-3. Enemies without a pending attack move or telegraph a new one.
-
 **Edge dodge**
 
-- You must start your action inside the telegraphed area and end it one cell outside.
+- Every coven gains energy by standing one cell outside an attack when it lands.
 - Diagonal cells count as adjacent.
 - Each attack pays out once.
 
-**Ward's edge absorption**
-
-- Ward can stand on an AOE's outermost cells and take the hit on the shield to gain energy.
-- This should pay more than an edge dodge, because it costs shield.
-
-**Large AOEs** need more than one turn of warning if the player can't escape in a single move.
+**Telegraph warning:** an attack must give at least as many ticks of warning as it takes to walk out of its area, plus the longest action the player could already be committed to.
 
 ## Build Order
 
-1. Grid, movement, turn order, and one enemy
-2. Telegraphs, damage, health, and shield
+1. Grid, movement, tick system, and one enemy
+2. Telegraphs with countdowns, action preview, damage, health, and shield
 3. Energy and edge dodging
 4. The remaining enemies
 5. Flame and Ward
@@ -96,8 +108,11 @@ If dodging isn't interesting after step 4, fix it before adding covens.
 
 ## Open Questions
 
-- In narrow attacks, such as the Archer's line, every cell is an edge. Can Ward absorb them all?
+- **How does Ward benefit from AOE edges?**
+  - *Same dodge, bigger reward (current leaning):* Ward edge dodges like everyone else but gets more from it.
+  - *Absorb the hit:* Ward stands on the AOE's outermost cells and takes the hit on the shield. In a one-cell-wide attack, every cell is an edge, so Ward could absorb all of it.
+- **Should edge dodging require a "just dodge"?** You would have to be inside the area when you start your last action before the attack lands, and on its edge when it does. This is closer to Witch Time and stops the player earning energy by standing still. Is it fun and intuitive?
 - Do small melee attacks make edge dodging too easy?
 - Do enemy attacks hurt other enemies?
 - How much energy does the player start a fight with?
-- Is it one action per turn, or a move plus an action?
+- Can players follow the tick countdowns at a glance, or does combat become arithmetic?

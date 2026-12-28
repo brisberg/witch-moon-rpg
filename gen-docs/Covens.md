@@ -7,13 +7,13 @@ Each coven teaches its own style of magic and has its own way to generate energy
 | Coven | Focus | Energy source | Prototype |
 |-------|-------|---------------|-----------|
 | [Flame](#coven-of-the-flame) | Direct damage | Dealing direct damage | First |
-| [Ward](#coven-of-the-ward) | Protection and zones | Absorbing the edges of AOEs | First |
+| [Ward](#coven-of-the-ward) | Protection and zones | Extra benefits from edge dodging | First |
 | [Raven](#coven-of-the-raven) | Mobility and shapeshifting | Changing form to escape an AOE | Second |
 | [Curse](#coven-of-the-curse) | Status effects | Cursed enemies dying | Later |
 | [Glamor](#coven-of-the-glamor) | Illusions | Illusions taking damage | Later |
 | [Summoning](#coven-of-summoning) | Allied creatures | Feeding or sacrificing a summon | Later |
 
-These sources are separate from basic edge dodging, which is currently available to every coven.
+Edge dodging is universal: every coven gains energy from it, in addition to the source listed here. Ward gains extra benefits from it.
 
 ## Coven of the Flame
 
@@ -25,7 +25,7 @@ These sources are separate from basic edge dodging, which is currently available
 ## Coven of the Ward
 
 - **Focus:** a stronger mana shield that can reflect damage, and ground zones that grant buffs while you stand in them.
-- **Energy:** gained by absorbing the outer edge of an AOE. Ward also benefits more from edge dodging.
+- **Energy:** gained from edge dodging, with greater benefits than other covens get. The exact mechanic is an open question in [Prototype.md](Prototype.md#open-questions).
 - **Watch for:** zones and reflection rewarding the player for standing still.
 - **Spells:** TBD
 
