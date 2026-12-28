@@ -6,6 +6,8 @@
 
 Old School 90s grid based rogue like rpg using pixel art. Single player. Open world with both hand-crafted maps and procedural dungeons.
 
+Basically Moonring (2023) with a witchcraft theme.
+
 ## Inspirations
 
 Heavily inspired by Moonring (2023). See Moonring-Mechanics.md.
