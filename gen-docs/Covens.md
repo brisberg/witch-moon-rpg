@@ -15,18 +15,22 @@ Each coven teaches its own style of magic and has its own way to generate energy
 
 Edge dodging is universal: every coven gains energy from it, in addition to the source listed here. Ward gains extra benefits from it.
 
+## Choosing Covens
+
+The player has a **primary** and a **secondary** coven and builds a kit from both. The prototype skips this and tests one coven at a time.
+
 ## Coven of the Flame
 
 - **Focus:** single-target and AOE damage, with stuns and impact. May include a movement spell that leaves a trail of fire.
 - **Energy:** gained by dealing direct damage.
-- **Watch for:** enemies dying before their telegraphs matter.
+- **Watch for:** enemies dying before their telegraphs matter, and spells that refund their full energy cost.
 - **Spells:** TBD
 
 ## Coven of the Ward
 
 - **Focus:** a stronger mana shield that can reflect damage, and ground zones that grant buffs while you stand in them.
 - **Energy:** gained from edge dodging, with greater benefits than other covens get. The exact mechanic is an open question in [Prototype.md](Prototype.md#open-questions).
-- **Watch for:** zones and reflection rewarding the player for standing still.
+- **Watch for:** zones and reflection rewarding the player for standing still, and having no way to kill enemies.
 - **Spells:** TBD
 
 ## Coven of the Raven
@@ -61,14 +65,19 @@ Edge dodging is universal: every coven gains energy from it, in addition to the 
 
 Suggested by Claude, not yet accepted:
 
-- **Mixing covens:** choose a primary and a secondary coven, with only the primary's energy source active.
+- **Energy sources:** only the primary coven's source is active.
 - **Movement:** make free teleporting unique to Raven. Glamor would swap places with an illusion instead.
 - **Flame:** let fire spread and linger, making it dangerous to the caster too.
-- **Curse:** let curses spread or detonate on death.
+- **Ward zones:** keep them small and brief, so the player places them where they plan to dodge.
+- **Ward offense:** edge dodges can reflect damage at the attacker.
+- **Raven:** start with only the raven and wolf forms.
+- **Curse:** let curses spread or detonate on death. Also gain a little energy from curse damage, so fights against a lone boss work.
+- **Glamor:** build a version with only decoys first. Stealth and disguise are the expensive parts.
 - **Summoning:** allow one demon at a time, each with one simple demand.
 
 ## Open Questions
 
-- Can players mix covens, and does joining one close off another?
+- Can the player change their primary or secondary coven later?
+- What does a secondary coven give up compared with a primary?
 - What does each coven do outside combat?
 - How does a coven with a conditional energy source, such as Curse, start a fight?

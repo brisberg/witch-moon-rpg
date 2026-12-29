@@ -18,19 +18,23 @@ The prototype should answer:
 
 **Included:** one combat grid, turn-based combat, a few enemies, Flame and Ward, then Raven.
 
-**Excluded:** overworld, zoom-in maps, procedural generation, dialog, progression, loot, and the other three covens. Placeholder art is enough.
+**Excluded:** overworld, zoom-in maps, procedural generation, dialog, progression, loot, combining covens, and the other three covens. Placeholder art is enough.
 
 ## What We Need
+
+The prototype is built in Godot.
 
 ### Grid
 
 - One hand-made arena that fits on a single screen
 - Walls that block movement
+- Movement in eight directions
 - Clear highlighting for telegraphed cells, with tick countdowns
 
 ### Player
 
-- Move, basic attack, use a spell, or wait
+- Move, use a spell, or wait. There is no basic attack for now; add one later if needed.
+- One coven at a time, chosen before the fight
 - Health, mana shield, and energy
 - The shield takes damage before health and doesn't regenerate during a fight
 
@@ -46,7 +50,7 @@ Three enemies, each posing a different dodging problem:
 
 ### Covens
 
-Spells are TBD. Each coven needs only enough to show its style:
+Spells are TBD. Each coven needs only enough to show its style (see [Starting Values](#starting-values) for a proposed set):
 
 - **Flame:** a single-target attack and an AOE. Gains energy from direct damage.
 - **Ward:** a shield ability and a ground zone. Gains extra benefits from edge dodging.
@@ -69,7 +73,6 @@ Starting costs, to be tuned:
 |--------|-------|
 | Move one cell | 1 |
 | Wait | 1 |
-| Basic attack | 2 |
 | Spells | 1 to 3, set per spell |
 
 Setting every cost to 1 gives something close to flat turns, for comparison.
@@ -84,7 +87,53 @@ Suggested by Claude as a starting point for testing:
 - Diagonal cells count as adjacent.
 - Each attack pays out once.
 
-**Telegraph warning:** an attack must give at least as many ticks of warning as it takes to walk out of its area, plus the longest action the player could already be committed to.
+**Telegraph warning:** an attack must give at least as many ticks of warning as it takes to walk out of its area, plus 2. The extra 2 lets the player finish a heavy action they had just started.
+
+**Telegraphs** stay where they were placed. Killing or stunning the enemy cancels them.
+
+**Friendly fire** is off: enemy attacks don't hurt other enemies.
+
+**Walls** block line attacks. The player can't move diagonally between two walls that touch at a corner.
+
+**Controls**
+
+- Mouse: click a neighboring cell to move.
+- Keyboard: `Q W E / A D / Z X C` for the eight directions, matching their layout on the keys, and `S` to wait. The number pad works too.
+- Spells: number keys, then choose a target with the mouse.
+
+## Starting Values
+
+Suggested by Claude. All of these are guesses to be tuned.
+
+**Player:** 10 health, 6 shield, 10 maximum energy. Starts with 5 energy, since there is no free attack. An edge dodge gives 2 energy, or 4 for Ward.
+
+**Arena:** 15 by 11 cells, with a few walls.
+
+| Enemy | Health | Attack area | Damage | Warning |
+|-------|--------|-------------|--------|---------|
+| Brute | 12 | 3 wide, 1 deep, in front of it | 5 | 3 ticks |
+| Archer | 6 | Line, 1 wide, until it hits a wall | 3 | 3 ticks |
+| Caster | 6 | 5 by 5, at range | 6 | 5 ticks |
+
+| Spell (placeholder name) | Coven | Ticks | Energy | Effect |
+|--------------------------|-------|-------|--------|--------|
+| Bolt | Flame | 2 | 2 | 3 damage to one target; returns 1 energy on hit |
+| Burst | Flame | 3 | 5 | 4 damage in a 3 by 3 area; returns 1 energy per enemy hit |
+| Mirror | Ward | 1 | 3 | For 4 ticks, edge dodges and shield hits deal 4 damage to the attacker |
+| Circle | Ward | 2 | 4 | For 6 ticks, a 3 by 3 zone; inside it, take 1 less damage and gain 1 extra energy per edge dodge |
+
+**Test fights:** each enemy alone, then all three together.
+
+## Switchable Settings
+
+These let us compare rules in the same fight:
+
+- **Edge dodge:** basic rule, or "just dodge"
+- **Ward:** better edge dodge, or absorbing the hit
+- **Action costs:** normal, or everything costs 1 tick
+- **Slow spells:** can or can't be canceled partway through
+
+If dodging is too easy, try shorter warnings with canceling turned on.
 
 ## Build Order
 
@@ -92,7 +141,7 @@ Suggested by Claude as a starting point for testing:
 2. Telegraphs with countdowns, action preview, damage, health, and shield
 3. Energy and edge dodging
 4. The remaining enemies
-5. Flame and Ward
+5. Flame and Ward, with the switchable settings
 6. Playtest and adjust
 7. Raven, then playtest again
 
@@ -111,8 +160,8 @@ If dodging isn't interesting after step 4, fix it before adding covens.
 - **How does Ward benefit from AOE edges?**
   - *Same dodge, bigger reward (current leaning):* Ward edge dodges like everyone else but gets more from it.
   - *Absorb the hit:* Ward stands on the AOE's outermost cells and takes the hit on the shield. In a one-cell-wide attack, every cell is an edge, so Ward could absorb all of it.
-- **Should edge dodging require a "just dodge"?** You would have to be inside the area when you start your last action before the attack lands, and on its edge when it does. This is closer to Witch Time and stops the player earning energy by standing still. Is it fun and intuitive?
+- **Should edge dodging require a "just dodge"?** You would have to be inside the area when you start your last action before the attack lands, and on its edge when it does. This is closer to Witch Time and stops the player earning energy by standing still. Is it fun and intuitive? Without it, the basic rule will probably be too generous.
 - Do small melee attacks make edge dodging too easy?
-- Do enemy attacks hurt other enemies?
-- How much energy does the player start a fight with?
+- Can the player get stuck without enough energy to win, now that there is no basic attack?
+- Can Ward win fights if its damage depends on enemies attacking?
 - Can players follow the tick countdowns at a glance, or does combat become arithmetic?

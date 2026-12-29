@@ -20,7 +20,7 @@ In short: Moonring with a witchcraft theme.
 
 Witches are Knowers. Townsfolk don't hate them. They recognize a Knower's power, take care not to upset one, and sometimes come asking for help.
 
-Most attacks and abilities are magic, learned from the covens in [Covens.md](Covens.md).
+Most attacks and abilities are magic, learned from the covens in [Covens.md](Covens.md). You choose a primary and a secondary coven and combine their abilities into your own kit.
 
 ## World
 
@@ -52,11 +52,15 @@ Suggested by Claude, not yet accepted:
 
 - Give each coven a use in village life, so the Knower theme affects more than combat.
 - Rename the mana shield or energy, since "mana" could mean either.
+- Drain energy outside combat, so it can't be farmed from weak enemies and saved up.
+- Give fights a purpose beyond money, such as guarding an objective, and put a cost on retreating to regenerate the shield.
+- Offer more challenges than the player needs to advance, so one hard challenge isn't a wall.
+- Keep a journal of dialog clues, and accept synonyms for typed topics.
+- If scope needs cutting, cut the zoom-in maps first.
 
 ## Open Questions
 
 - Do covens worship different gods, or follow their own manuals and disciplines?
-- Can the player mix covens? See [Covens.md](Covens.md).
 - What happens when you die?
 - What reason does the player have to enter an ordinary overworld cell?
 - Does Moonring's moon cycle carry over?
